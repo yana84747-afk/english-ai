@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAMMAR AI - 20 English Grammar Rules</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+            min-height: 100vh;
+            padding: 15px;
+            animation: gradientBG 15s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shine 10s linear infinite;
+        }
+
+        @keyframes shine {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.95em;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .badge:nth-child(2) { animation-delay: 0.5s; }
+        .badge:nth-child(3) { animation-delay: 1s; }
+        .badge:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 25px;
+            padding: 30px;
+        }
+
+        .input-section {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 1.2em;
+        }
+
+        .example-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .example-btn {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .example-btn:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .response-section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .response-header {
+            padding: 20px 25px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .response-header h2 {
+            color: #333;
+            font-size: 1.6em;
+        }
+
+        .response-container {
+            padding: 25px;
+            min-height: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .response-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #2d3748;
+        }
+
+        .response-text h3 {
+            color: #667eea;
+            margin: 25px 0 15px 0;
+            font-size: 1.4em;
+            border-bottom: 3px solid #f0f0f0;
+            padding-bottom: 8px;
+        }
+
+        .response-text h4 {
+            color: #4a5568;
+            margin: 15px 0 10px 0;
+            font-size: 1.2em;
+        }
+
+        .response-text ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .response-text .example {
+            background: linear-gradient(135deg, #f6f9fc 0%, #f1f5f9 100%);
+            padding: 15px 20px;
+            border-left: 6px solid #667eea;
+            margin: 15px 0;
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+        }
+
+        .response-text .structure {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px 20px;
+            font-family: 'Courier New', monospace;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .grammar-tip {
+            background: linear-gradient(135deg, #8052ec, #d161ff);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: #1a202c;
+            color: white;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .qr-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .qr-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .qr-content {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        #qrcode {
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        @media (max-width: 1000px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>GRAMMAR AI</h1>
+            <p>20 English Grammar Rules - From Beginner to Advanced (A1-C2)</p>
+            <div class="badge-container">
+                <span class="badge">All 12 Tenses</span>
+                <span class="badge">Gerund & Infinitive</span>
+                <span class="badge">Levels A1-C2</span>
+                <span class="badge">100% Free</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="section-title">
+                    <span>1</span>
+                    <h2>Choose a Grammar Rule</h2>
+                </div>
+                
+                <div class="example-buttons">
+                    <button class="example-btn" onclick="showRule('present simple')">Present Simple</button>
+                    <button class="example-btn" onclick="showRule('present continuous')">Present Continuous</button>
+                    <button class="example-btn" onclick="showRule('present perfect')">Present Perfect</button>
+                    <button class="example-btn" onclick="showRule('present perfect continuous')">Present Perfect Continuous</button>
+                    <button class="example-btn" onclick="showRule('past simple')">Past Simple</button>
+                    <button class="example-btn" onclick="showRule('past continuous')">Past Continuous</button>
+                    <button class="example-btn" onclick="showRule('past perfect')">Past Perfect</button>
+                    <button class="example-btn" onclick="showRule('past perfect continuous')">Past Perfect Continuous</button>
+                    <button class="example-btn" onclick="showRule('future simple')">Future Simple</button>
+                    <button class="example-btn" onclick="showRule('future continuous')">Future Continuous</button>
+                    <button class="example-btn" onclick="showRule('future perfect')">Future Perfect</button>
+                    <button class="example-btn" onclick="showRule('future perfect continuous')">Future Perfect Continuous</button>
+                    <button class="example-btn" onclick="showRule('gerund')">Gerund</button>
+                    <button class="example-btn" onclick="showRule('infinitive')">Infinitive</button>
+                    <button class="example-btn" onclick="showRule('gerund vs infinitive')">Gerund vs Infinitive</button>
+                    <button class="example-btn" onclick="showRule('conditionals')">Conditionals</button>
+                    <button class="example-btn" onclick="showRule('modal verbs')">Modal Verbs</button>
+                    <button class="example-btn" onclick="showRule('passive voice')">Passive Voice</button>
+                    <button class="example-btn" onclick="showRule('reported speech')">Reported Speech</button>
+                    <button class="example-btn" onclick="showRule('articles')">Articles</button>
+                </div>
+            </div>
+
+            <div class="response-section">
+                <div class="response-header">
+                    <h2>Grammar Explanation</h2>
+                </div>
+                <div class="response-container">
+                    <div class="loading" id="loading">
+                        <div class="loading-spinner"></div>
+                        <p>Loading explanation...</p>
+                    </div>
+                    <div class="response-text" id="responseText">
+                        <div style="text-align: center; padding: 40px;">
+                            <h3 style="color: #999;">Click any button to see explanation</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="grammar-tip" id="grammarTip" style="display: none;">
+                    <span>TIP</span>
+                    <span id="tipText"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© <span id="currentYear"></span> GRAMMAR AI - 20 English Grammar Rules</p>
+        </div>
+    </div>
+
+    <button class="qr-button" onclick="showQR()">
+        SHOW QR CODE
+    </button>
+
+    <div class="qr-modal" id="qrModal">
+        <div class="qr-content">
+            <span class="close-btn" onclick="closeQR()">&times;</span>
+            <h2>QR Code</h2>
+            <div id="qrcode"></div>
+            <p style="margin-top: 20px;">Upload to GitHub to make QR code work</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // ========== ÂÑÅ 20 ÏÐÀÂÈË Ñ ÐÀÁÎ×ÈÌÈ ÊÍÎÏÊÀÌÈ ==========
+        const rules = {
+            'present simple': {
+                title: 'Present Simple Tense',
+                structure: 'Subject + base verb (add -s/-es for he/she/it)',
+                usage: [
+                    'Habits and routines - things we do regularly',
+                    'Facts and general truths',
+                    'Permanent situations',
+                    'Scheduled events (timetables)',
+                    'With stative verbs (love, hate, know)'
+                ],
+                examples: [
+                    'I wake up at 7 am every day.',
+                    'She works in a hospital.',
+                    'The sun rises in the east.',
+                    'The train leaves at 6 pm.',
+                    'He loves chocolate.'
+                ],
+                commonMistakes: [
+                    'Forgetting -s for he/she/it: "She work" ? > "She works" ?',
+                    'Using with actions happening now: "I eat now" ? > "I am eating" ?'
+                ],
+                tip: 'Use for regular actions, facts, and permanent situations'
+            },
+            'present continuous': {
+                title: 'Present Continuous Tense',
+                structure: 'Subject + am/is/are + verb-ing',
+                usage: [
+                    'Actions happening right now',
+                    'Temporary situations',
+                    'Future arrangements',
+                    'Repeated actions with "always" (showing annoyance)',
+                    'Changing situations'
+                ],
+                examples: [
+                    'I am reading a book right now.',
+                    'She is staying with friends this week.',
+                    'We are meeting tomorrow at 10.',
+                    'He is always losing his keys!',
+                    'The weather is getting colder.'
+                ],
+                commonMistakes: [
+                    'Using with stative verbs: "I am knowing" ? > "I know" ?',
+                    'Forgetting "be" verb: "She working" ? > "She is working" ?'
+                ],
+                tip: 'Use for temporary actions happening around now'
+            },
+            'present perfect': {
+                title: 'Present Perfect Tense',
+                structure: 'Subject + have/has + past participle',
+                usage: [
+                    'Life experiences (when time is not important)',
+                    'Recent past actions with present results',
+                    'Actions that started in past and continue',
+                    'With "ever, never, already, yet, just"',
+                    'With "for" and "since" for duration'
+                ],
+                examples: [
+                    'I have visited Paris three times.',
+                    'She has just finished her work.',
+                    'We have lived here for 10 years.',
+                    'Have you ever tried sushi?',
+                    'They have already left.'
+                ],
+                commonMistakes: [
+                    'Using with specific time: "I have seen it yesterday" ? > "I saw it yesterday" ?',
+                    'Forgetting past participle: "I have went" ? > "I have gone" ?'
+                ],
+                tip: 'Connects past actions to the present moment'
+            },
+            'present perfect continuous': {
+                title: 'Present Perfect Continuous Tense',
+                structure: 'Subject + have/has + been + verb-ing',
+                usage: [
+                    'Actions that started in past and continue',
+                    'Recent actions with visible results',
+                    'Emphasizing duration of an action',
+                    'Temporary situations that started in past',
+                    'Actions that have been happening repeatedly'
+                ],
+                examples: [
+                    'I have been waiting for an hour.',
+                    'She is tired because she has been working.',
+                    'It has been raining all day.',
+                    'We have been living here since 2020.',
+                    'He has been calling you all morning.'
+                ],
+                commonMistakes: [
+                    'Using with stative verbs',
+                    'Confusing with present perfect simple',
+                    'Forgetting "been"'
+                ],
+                tip: 'Focuses on the duration or ongoing nature of an action'
+            },
+            'past simple': {
+                title: 'Past Simple Tense',
+                structure: 'Subject + verb-ed (or irregular form)',
+                usage: [
+                    'Completed actions at specific past times',
+                    'Past habits and states',
+                    'Actions in sequence',
+                    'Finished time periods',
+                    'With past time expressions'
+                ],
+                examples: [
+                    'I visited London in 2019.',
+                    'She walked to school every day.',
+                    'He came, saw, and conquered.',
+                    'We lived in Paris for 5 years.',
+                    'They arrived yesterday.'
+                ],
+                commonMistakes: [
+                    'Irregular verb forms: "goed" ? > "went" ?',
+                    'Using present perfect with past time'
+                ],
+                tip: 'Use for finished actions at a definite time in the past'
+            },
+            'past continuous': {
+                title: 'Past Continuous Tense',
+                structure: 'Subject + was/were + verb-ing',
+                usage: [
+                    'Actions in progress at a specific past time',
+                    'Interrupted past actions',
+                    'Background actions in stories',
+                    'Parallel actions in the past',
+                    'Polite questions about the past'
+                ],
+                examples: [
+                    'I was watching TV at 8 pm yesterday.',
+                    'She was cooking when the phone rang.',
+                    'The sun was shining, birds were singing.',
+                    'While I was studying, he was sleeping.',
+                    'I was wondering if you could help.'
+                ],
+                commonMistakes: [
+                    'Using with stative verbs',
+                    'Forgetting was/were',
+                    'Confusing with past simple'
+                ],
+                tip: 'Describes longer actions that were in progress in the past'
+            },
+            'past perfect': {
+                title: 'Past Perfect Tense',
+                structure: 'Subject + had + past participle',
+                usage: [
+                    'Action before another past action',
+                    'Past cause and effect',
+                    'Reported speech about past',
+                    'With "by the time" and "already"',
+                    'For unrealized hopes in the past'
+                ],
+                examples: [
+                    'When I arrived, they had already left.',
+                    'She was tired because she had worked hard.',
+                    'He said he had seen the movie.',
+                    'By the time he called, I had finished.',
+                    'I had hoped to meet him, but he was gone.'
+                ],
+                commonMistakes: [
+                    'Using when not necessary',
+                    'Forgetting "had"',
+                    'Confusing with past simple'
+                ],
+                tip: 'Shows which past action happened first'
+            },
+            'past perfect continuous': {
+                title: 'Past Perfect Continuous Tense',
+                structure: 'Subject + had + been + verb-ing',
+                usage: [
+                    'Duration before another past action',
+                    'Cause of something in the past',
+                    'Continuous actions before past',
+                    'Emphasizing how long something happened',
+                    'Results visible in the past'
+                ],
+                examples: [
+                    'They had been waiting for hours when he arrived.',
+                    'She was wet because she had been walking in the rain.',
+                    'He had been working there for years before he quit.',
+                    'I had been studying all day, so I was tired.',
+                    'Her eyes were red because she had been crying.'
+                ],
+                commonMistakes: [
+                    'Using with stative verbs',
+                    'Forgetting "been"',
+                    'Using for short actions'
+                ],
+                tip: 'Focuses on the duration of an action before another past action'
+            },
+            'future simple': {
+                title: 'Future Simple Tense (will)',
+                structure: 'Subject + will + base verb',
+                usage: [
+                    'Predictions about the future',
+                    'Spontaneous decisions',
+                    'Promises and offers',
+                    'Facts about the future',
+                    'With "think, believe, hope"'
+                ],
+                examples: [
+                    'It will rain tomorrow.',
+                    'I will answer the phone!',
+                    'I promise I will help you.',
+                    'The sun will rise at 6 am.',
+                    'I think she will like it.'
+                ],
+                commonMistakes: [
+                    'Using will for plans (use going to)',
+                    'Forgetting base form',
+                    'Using after "when" in time clauses'
+                ],
+                tip: 'Use for spontaneous decisions and predictions'
+            },
+            'future continuous': {
+                title: 'Future Continuous Tense',
+                structure: 'Subject + will be + verb-ing',
+                usage: [
+                    'Actions in progress at a future time',
+                    'Future plans and arrangements',
+                    'Politely asking about plans',
+                    'Predicting the present',
+                    'Fixed events in the future'
+                ],
+                examples: [
+                    'This time tomorrow, I will be flying to Paris.',
+                    'She will be working on the project all week.',
+                    'Will you be using the car tonight?',
+                    'He will be arriving at 6 pm.',
+                    'They will probably be sleeping now.'
+                ],
+                commonMistakes: [
+                    'Forgetting "be"',
+                    'Using for single future actions',
+                    'Confusing with future simple'
+                ],
+                tip: 'Describes longer actions that will be in progress at a future time'
+            },
+            'future perfect': {
+                title: 'Future Perfect Tense',
+                structure: 'Subject + will have + past participle',
+                usage: [
+                    'Actions completed before a future time',
+                    'Deadlines in the future',
+                    'Projections and predictions',
+                    'With "by" and "by the time"',
+                    'Assumptions about the present'
+                ],
+                examples: [
+                    'By 2026, I will have graduated.',
+                    'She will have finished the report by Friday.',
+                    'They will have built the bridge by next year.',
+                    'By the time you arrive, we will have eaten.',
+                    'He will have received the package by now.'
+                ],
+                commonMistakes: [
+                    'Forgetting "have"',
+                    'Using wrong past participle',
+                    'Confusing with future simple'
+                ],
+                tip: 'Shows what will be completed by a future time'
+            },
+            'future perfect continuous': {
+                title: 'Future Perfect Continuous Tense',
+                structure: 'Subject + will have been + verb-ing',
+                usage: [
+                    'Duration up to a future time',
+                    'Cause in the future',
+                    'Emphasizing how long something will continue',
+                    'Predictions about ongoing actions',
+                    'Results in the future'
+                ],
+                examples: [
+                    'By December, I will have been working here for 5 years.',
+                    'She will be tired because she will have been traveling.',
+                    'They will have been building the house for 2 years next month.',
+                    'He will have been waiting for 3 hours by the time she arrives.',
+                    'We will have been living here for a decade in 2025.'
+                ],
+                commonMistakes: [
+                    'Too long and complicated',
+                    'Forgetting "been"',
+                    'Using with stative verbs'
+                ],
+                tip: 'Focuses on how long an action will have been in progress'
+            },
+            'gerund': {
+                title: 'Gerund (-ing form)',
+                structure: 'verb + -ing (acting as a noun)',
+                usage: [
+                    'As subject of sentence (Swimming is good)',
+                    'After prepositions (interested in learning)',
+                    'After certain verbs (enjoy, mind, suggest)',
+                    'After phrasal verbs (give up smoking)',
+                    'In compound nouns (dining room)'
+                ],
+                examples: [
+                    'Swimming is excellent exercise.',
+                    'She is interested in learning Spanish.',
+                    'I enjoy reading books.',
+                    'He gave up smoking last year.',
+                    'They are in the dining room.'
+                ],
+                commonMistakes: [
+                    'Using infinitive after certain verbs',
+                    'Forgetting -ing spelling rules'
+                ],
+                tip: 'Gerund = verb acting as a noun'
+            },
+            'infinitive': {
+                title: 'Infinitive (to + verb)',
+                structure: 'to + base verb',
+                usage: [
+                    'To express purpose (I went to buy milk)',
+                    'After adjectives (It is easy to learn)',
+                    'After certain verbs (want, need, decide)',
+                    'After question words (how to do it)',
+                    'With too/enough (too difficult to understand)'
+                ],
+                examples: [
+                    'I need to go to the store.',
+                    'She wants to learn English.',
+                    'It is important to study regularly.',
+                    'He taught me how to swim.',
+                    'This is too heavy to lift.'
+                ],
+                commonMistakes: [
+                    'Forgetting "to"',
+                    'Using gerund after certain verbs'
+                ],
+                tip: 'Infinitive = to + base verb, often shows purpose'
+            },
+            'gerund vs infinitive': {
+                title: 'Gerund vs Infinitive',
+                structure: 'Gerund: verb-ing | Infinitive: to + verb',
+                usage: [
+                    'Verbs followed by gerund (enjoy, mind, suggest)',
+                    'Verbs followed by infinitive (want, need, decide)',
+                    'Verbs that can use both (like, love, hate, start)',
+                    'Change in meaning (remember, forget, stop)',
+                    'After prepositions (always gerund)'
+                ],
+                examples: [
+                    'I enjoy swimming. (gerund)',
+                    'I want to swim. (infinitive)',
+                    'I like swimming / I like to swim. (both)',
+                    'I remember locking the door. (past action)',
+                    'I remembered to lock the door. (future action)'
+                ],
+                commonMistakes: [
+                    'Using wrong form after verbs',
+                    'Not knowing meaning changes'
+                ],
+                tip: 'Some verbs change meaning: remember doing (past) vs remember to do (future)'
+            },
+            'conditionals': {
+                title: 'Conditional Sentences',
+                structure: 'Zero: If + present, present<br>First: If + present, will + inf<br>Second: If + past, would + inf<br>Third: If + past perfect, would have + V3',
+                usage: [
+                    'ZERO: General truths and facts',
+                    'FIRST: Real and possible future',
+                    'SECOND: Imaginary or unlikely',
+                    'THIRD: Impossible past situations'
+                ],
+                examples: [
+                    'If you heat ice, it melts. (Zero)',
+                    'If it rains, we will stay home. (First)',
+                    'If I won the lottery, I would travel. (Second)',
+                    'If I had studied, I would have passed. (Third)'
+                ],
+                commonMistakes: [
+                    'Using "will" in the if-clause',
+                    'Mixing conditional types'
+                ],
+                tip: 'Each conditional is a different level of reality'
+            },
+            'modal verbs': {
+                title: 'Modal Verbs',
+                structure: 'Subject + modal + base verb',
+                usage: [
+                    'CAN: ability, permission',
+                    'COULD: past ability, polite requests',
+                    'MAY/MIGHT: possibility',
+                    'MUST: obligation',
+                    'SHOULD: advice'
+                ],
+                examples: [
+                    'She can speak three languages.',
+                    'Could you open the window?',
+                    'It might rain later.',
+                    'You must wear a seatbelt.',
+                    'You should exercise regularly.'
+                ],
+                commonMistakes: [
+                    'Adding "to" after modals',
+                    'Using wrong modal for situation'
+                ],
+                tip: 'Modals never change form'
+            },
+            'passive voice': {
+                title: 'Passive Voice',
+                structure: 'Subject + be + past participle',
+                usage: [
+                    'When doer is unknown or unimportant',
+                    'To emphasize the action',
+                    'In formal writing',
+                    'Scientific writing',
+                    'News and reports'
+                ],
+                examples: [
+                    'The cake was eaten.',
+                    'The president was elected.',
+                    'English is spoken worldwide.',
+                    'The building was built in 1990.',
+                    'Mistakes were made.'
+                ],
+                commonMistakes: [
+                    'Overusing passive voice',
+                    'Wrong form of "be"'
+                ],
+                tip: 'Use passive when action is more important than who did it'
+            },
+            'reported speech': {
+                title: 'Reported Speech',
+                structure: 'Reporting verb + that + clause (tense changes)',
+                usage: [
+                    'Reporting without quoting',
+                    'Tenses move back (backshift)',
+                    'Pronouns and time change',
+                    'Questions become statements',
+                    'Commands become to + infinitive'
+                ],
+                examples: [
+                    'She said she was tired. (was < am)',
+                    'He said he would call. (would < will)',
+                    'She asked if I had eaten. (had < have)',
+                    'He told me to wait. (command)',
+                    'They said they had seen it.'
+                ],
+                commonMistakes: [
+                    'Forgetting to change tenses',
+                    'Not changing pronouns'
+                ],
+                tip: 'Think one step back in time'
+            },
+            'articles': {
+                title: 'Articles (a/an/the)',
+                structure: 'a/an + noun, the + noun, or no article',
+                usage: [
+                    'A/AN: first mention, non-specific',
+                    'THE: specific things, unique objects',
+                    'No article: general plural, names',
+                    'THE with superlatives',
+                    'A/AN with professions'
+                ],
+                examples: [
+                    'I saw a dog. (first mention)',
+                    'The dog was brown. (specific)',
+                    'She is a teacher. (profession)',
+                    'I love coffee. (general)',
+                    'The sun is hot. (unique)'
+                ],
+                commonMistakes: [
+                    'Using "a" before vowel sounds',
+                    'Forgetting "the" with superlatives'
+                ],
+                tip: 'A = "any one", THE = "this specific one"'
+            }
+        };
+
+        let qrGenerated = false;
+
+        function showRule(ruleName) {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('responseText').innerHTML = '';
+            
+            setTimeout(function() {
+                const rule = rules[ruleName];
+                if (rule) {
+                    let html = '<h3>' + rule.title + '</h3>';
+                    
+                    html += '<h4>Structure:</h4>';
+                    html += '<div class="structure">' + rule.structure + '</div>';
+                    
+                    html += '<h4>When to Use:</h4><ul>';
+                    for(let i = 0; i < rule.usage.length; i++) {
+                        html += '<li>' + rule.usage[i] + '</li>';
+                    }
+                    html += '</ul>';
+                    
+                    html += '<h4>Examples:</h4>';
+                    for(let i = 0; i < rule.examples.length; i++) {
+                        html += '<div class="example">' + rule.examples[i] + '</div>';
+                    }
+                    
+                    html += '<h4>Common Mistakes:</h4><ul>';
+                    for(let i = 0; i < rule.commonMistakes.length; i++) {
+                        html += '<li>' + rule.commonMistakes[i] + '</li>';
+                    }
+                    html += '</ul>';
+                    
+                    html += '<div class="note"><strong>Pro Tip:</strong> ' + rule.tip + '</div>';
+
+                    document.getElementById('responseText').innerHTML = html;
+                    document.getElementById('tipText').textContent = rule.tip;
+                    document.getElementById('grammarTip').style.display = 'flex';
+                }
+                document.getElementById('loading').style.display = 'none';
+            }, 300);
+        }
+
+        function showQR() {
+            document.getElementById('qrModal').style.display = 'flex';
+            
+            if(!qrGenerated) {
+                let url = window.location.href;
+                if(url.startsWith('file:')) {
+                    document.getElementById('qrcode').innerHTML = '<p style="padding:20px;">?? Upload to GitHub first</p>';
+                } else {
+                    new QRCode(document.getElementById('qrcode'), {
+                        text: url,
+                        width: 200,
+                        height: 200
+                    });
+                }
+                qrGenerated = true;
+            }
+        }
+
+        function closeQR() {
+            document.getElementById('qrModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
